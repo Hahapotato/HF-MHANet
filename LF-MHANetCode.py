@@ -97,7 +97,7 @@ class MultiHeadSEBlock(nn.Module):
 
 #if using SAD, sampleChannel=30, if using SEED-VIG, sampleChannel=17
 #if using SAD, MultiHeadSEBlock(reduction=5), if using SEED-VIG, MultiHeadSEBlock(reduction=2)
-class HF_MHANet(nn.Module):
+class LF_MHANet(nn.Module):
     def __init__(self, classes=2, sampleChannel=30, sampleLength=384, N1=10, d=2, kernelLength=64):
         super().__init__()
         # 原始结构
@@ -169,7 +169,7 @@ def cross_subject_validation():
                                 batch_size=batch_size, shuffle=False)
 
         # 初始化模型和优化器
-        model = HF_MHANet().double().to(device)
+        model = LF_MHANet().double().to(device)
         optimizer = optim.Adam(model.parameters(), lr=lr)
         criterion = torch.nn.NLLLoss()
 
